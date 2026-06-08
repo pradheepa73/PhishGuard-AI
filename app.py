@@ -467,9 +467,60 @@ def download_report():
 
     pdf = canvas.Canvas(buffer)
 
-    pdf.drawString(100, 800, "PhishGuard AI Report")
-    pdf.drawString(100, 780, "Phishing Email Analysis Report")
+    # TITLE
+    pdf.setFont("Helvetica-Bold", 18)
+    pdf.drawString(180, 800, "PhishGuard AI Report")
 
+    # NORMAL FONT
+    pdf.setFont("Helvetica", 12)
+
+    y = 760
+
+    # REPORT CONTENT
+    report_lines = [
+
+        f"Prediction: {analysis_history[-1]['prediction'] if analysis_history else 'N/A'}",
+
+        f"Confidence Score: {analysis_history[-1]['confidence'] if analysis_history else 'N/A'}%",
+
+        f"Risk Level: {analysis_history[-1]['risk'] if analysis_history else 'N/A'}",
+
+        f"Generated Time: {datetime.now().strftime('%d-%m-%Y %H:%M:%S')}",
+
+        "",
+
+        "Project: AI Powered Phishing Email Detection System",
+
+        "",
+
+        "Features Included:",
+
+        "- Suspicious URL Detection",
+
+        "- Header Analysis",
+
+        "- Credential Detection",
+
+        "- QR Detection",
+
+        "- Sender Reputation Analysis",
+
+        "- Risk Score Calculation",
+
+        "- Attachment Risk Detection",
+
+        "- PDF Report Generation"
+
+    ]
+
+    # PRINT LINES
+    for line in report_lines:
+
+        pdf.drawString(80, y, line)
+
+        y -= 25
+
+    # SAVE PDF
     pdf.save()
 
     buffer.seek(0)
