@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>PhishGuard AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGO -->
+    <img src="{{ url_for('static', filename='images/shield.png') }}"
+         class="logo">
+
+    <h1>🛡️ PhishGuard AI</h1>
+
+    <p class="subtitle">
+        AI Powered Phishing Email Detection System
+    </p>
+
+    <!-- FORM -->
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="email_file">
+
+        <br><br>
+
+        <textarea
+            name="email"
+            rows="12"
+            placeholder="Paste email content here..."
+            required></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Analyze Email
+        </button>
+
+    </form>
+
+    <!-- DASHBOARD -->
+    <div class="stats">
+
+        <h3>📊 Dashboard</h3>
+
+        <p>Accuracy: {{ accuracy }}%</p>
+
+        <p>Total Emails: {{ total_emails }}</p>
+
+        <p>Phishing Detected: {{ phishing_count }}</p>
+
+    </div>
+
+    <!-- MAIN RESULT -->
+    {% if prediction %}
+
+    <div class="result">
+
+        <h2>{{ prediction }}</h2>
+
+        <p>Confidence: {{ confidence }}%</p>
+
+        <p style="color: {{ risk_color }};">
+            Risk Level: {{ risk }}
+        </p>
+
+        <!-- RISK BAR -->
+        <div class="risk-bar">
+
+            <div class="risk-fill"
+                 style="width: {{ confidence|int }}%;">
+            </div>
+
+        </div>
+
+        <br>
+
+        <p>Analysis ID: {{ analysis_id }}</p>
+
+        <p>Analysis Time: {{ analysis_time }}</p>
+
+        <p>Email Length: {{ email_length }} words</p>
+
+        <p>Email Category: {{ email_size }}</p>
+
+        <p>Sender Domain: {{ domain_name }}</p>
+
+        <p>Sender Email: {{ sender_email }}</p>
+
+        <p>Priority Level: {{ priority_level }}</p>
+
+        <p>Total Links: {{ total_links }}</p>
+
+        <p>Email Addresses: {{ email_count }}</p>
+
+        <p>File Type: {{ file_type }}</p>
+
+        <p>Numbers Found: {{ number_count }}</p>
+
+        <p>Special Characters: {{ special_char_count }}</p>
+
+        <p>ALL CAPS Words: {{ caps_count }}</p>
+
+        <p>Exclamation Marks: {{ exclamation_count }}</p>
+
+        <p>IP Addresses: {{ ip_count }}</p>
+
+        <p>Readability Score: {{ readability_score }}</p>
+
+        <p>Duplicate Links: {{ duplicate_links }}</p>
+
+        <p>Attachment Risk: {{ attachment_risk }}</p>
+
+        <p>Recommendation: {{ recommendation }}</p>
+
+    </div>
+
+    {% endif %}
+
+    <!-- SUSPICIOUS WORDS -->
+    {% if detected_words %}
+
+    <div class="result">
+
+        <h2>⚠️ Suspicious Keywords</h2>
+
+        {% for word in detected_words %}
+            <p>{{ word }}</p>
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    <!-- HEADER WARNINGS -->
+    {% if header_warnings %}
+
+    <div class="result">
+
+        <h2>📧 Header Warnings</h2>
+
+        {% for warning in header_warnings %}
+            <p>{{ warning }}</p>
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    <!-- URL WARNINGS -->
+    {% if url_warning %}
+
+    <div class="result">
+
+        <h2>🔗 Suspicious URLs</h2>
+
+        {% for url in url_warning %}
+            <p>{{ url }}</p>
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    <!-- RISK SUMMARY -->
+    {% if risk_summary %}
+
+    <div class="result">
+
+        <h2>📊 Risk Summary</h2>
+
+        <ul>
+
+            {% for item in risk_summary %}
+                <li>{{ item }}</li>
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+    <!-- DOWNLOAD BUTTON -->
+    <a href="/download-report"
+       class="download-btn">
+
+       Download PDF Report
+
+    </a>
+
+</div>
+
+</body>
+
+</html>
