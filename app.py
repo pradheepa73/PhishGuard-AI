@@ -1,7 +1,3 @@
-# =========================
-# app.py
-# =========================
-
 from flask import Flask, render_template, request, send_file
 import pickle
 import re
@@ -9,8 +5,14 @@ import io
 import random
 from datetime import datetime
 from reportlab.pdfgen import canvas
+import os
 
 app = Flask(__name__)
+
+app.config["SECRET_KEY"] = os.environ.get(
+    "SECRET_KEY",
+    "phishguard-development-key"
+)
 
 # LOAD MODEL
 model = pickle.load(open("model/phishing_model.pkl", "rb"))
@@ -534,4 +536,8 @@ def download_report():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False
+    )
